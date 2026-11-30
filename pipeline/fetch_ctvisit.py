@@ -7,10 +7,11 @@ layer, and writes data/places.json, data/events.json, data/towns.json.
 
 Stdlib only — runs anywhere (GitHub Actions, laptop, sandbox).
 """
-import json, re, sys, time, urllib.request, urllib.parse, datetime, pathlib
+import json, os, re, sys, time, urllib.request, urllib.parse, datetime, pathlib
 
 BASE = "https://ctvisit.com"
-UA = {"User-Agent": "CTAdventurePlanner/1.0 (data pipeline; contact: kieldigiovanni@gmail.com)"}
+# Contact in the User-Agent: the site URL by default; set CONTACT to override (e.g. a repo secret)
+UA = {"User-Agent": f"CTAdventurePlanner/1.0 (data pipeline; contact: {os.environ.get('CONTACT') or 'https://buzzct.com'})"}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CURATED = ROOT / "curated" / "bucket_list.json"
@@ -19,16 +20,20 @@ SANITY_FLOOR = 0.6  # abort if new pull < 60% of previous count
 SLEEP = 0.4         # politeness delay between requests
 
 
-def get(url, retries=3):
+def get(url, retries=6):
+    # ctvisit.com sometimes times out or answers 502/503/504 for a minute or two
+    # (runs #76, #85, #93, #95, #99 failed that way). Back off 5, 10, 20, 40, 60s.
     for i in range(retries):
         try:
             req = urllib.request.Request(url, headers=UA)
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with urllib.request.urlopen(req, timeout=90) as r:
                 return json.load(r)
         except Exception as e:
             if i == retries - 1:
                 raise
-            time.sleep(2 * (i + 1))
+            wait = min(60, 5 * 2 ** i)
+            print(f"  retry {i + 1}/{retries - 1} in {wait}s after {type(e).__name__}: {e}", flush=True)
+            time.sleep(wait)
 
 
 def pull_all(node_type, includes):

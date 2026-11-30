@@ -5,12 +5,13 @@ Every fetcher emits records in the *same* schema as fetch_ctvisit.py and reuses
 that file's classifiers directly, so enriched places are indistinguishable from
 the ctvisit ones and merge/dedup cleanly. Stdlib only.
 """
-import json, re, math, pathlib, importlib.util, urllib.request
+import json, os, re, math, pathlib, importlib.util, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 PIPELINE = pathlib.Path(__file__).resolve().parent
-UA = {"User-Agent": "CTBuzzAdventurePlanner/1.0 (data enrichment; contact: kieldigiovanni@gmail.com)"}
+# Contact in the User-Agent (OSM and Wikidata ask for one): the site URL; set CONTACT to override
+UA = {"User-Agent": f"CTBuzzAdventurePlanner/1.0 (data enrichment; contact: {os.environ.get('CONTACT') or 'https://buzzct.com'})"}
 
 # Connecticut bounding box (S, W, N, E) — a coarse gate so we never import
 # out-of-state points that slip through a source's area filter.
