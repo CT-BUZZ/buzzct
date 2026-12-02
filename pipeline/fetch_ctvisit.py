@@ -262,7 +262,9 @@ def norm_event(rec, inc):
         "timeOfDay": tod,
         "description": desc,
         "url": BASE + (a.get("path") or {}).get("alias", ""),
-        "bookingUrl": a.get("field_booking_url") or "",
+        # Drupal link fields arrive as {"uri", "title", "options"}; the app
+        # wants a plain URL string.
+        "bookingUrl": ((lambda b: b.get("uri", "") if isinstance(b, dict) else b)(a.get("field_booking_url")) or ""),
         "imageCategory": etype,
         "source": "ctvisit",
     }

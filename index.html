@@ -4,7 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BuzzCT — plan your Connecticut adventure</title>
-<meta name="description" content="Pick your town, drive time, dates, crew, and budget — BuzzCT plans an adventure so you discover more of the Connecticut around you. 14,000+ places and 900+ live events, refreshed nightly.">
+<meta name="description" content="Pick your town, drive time, dates, crew, and budget — BuzzCT plans a Connecticut day trip or weekend from 6,000+ places and 600+ live events, built on CTvisit data and refreshed nightly.">
+<link rel="canonical" href="https://buzzct.com/">
+<meta name="theme-color" content="#003366">
+<link rel="icon" type="image/png" href="data/img/logo.png">
+<link rel="apple-touch-icon" href="data/img/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BuzzCT">
+<meta property="og:url" content="https://buzzct.com/">
+<meta property="og:title" content="BuzzCT — plan your Connecticut adventure">
+<meta property="og:description" content="Your town, your drive time, your crew. BuzzCT builds a weather-aware Connecticut day trip or weekend from 6,000+ places and live events.">
+<meta property="og:image" content="https://buzzct.com/data/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BuzzCT — plan your Connecticut adventure">
+<meta name="twitter:description" content="A weather-aware Connecticut day-trip and weekend planner, built on CTvisit data.">
+<meta name="twitter:image" content="https://buzzct.com/data/img/og-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -153,6 +169,70 @@ a.srclink{color:var(--forest2);font-size:13px;align-self:center}
 .surprisebar{display:flex;gap:8px;justify-content:center;margin:14px 0}
 .tagline{font-size:13px;color:var(--ink60);text-align:center;margin:4px 0 0}
 
+/* ---- card numbers + CTvisit link --------------------------------------- */
+.slotlab .num{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ember);color:#fff;
+  font-size:10.5px;letter-spacing:0;margin-right:6px;vertical-align:1px}
+.slotlab .num.d2{background:var(--forest2)}
+a.ctvlink{display:inline-flex;align-items:center;gap:4px;align-self:center;font-size:12.5px;font-weight:600;color:var(--forest);
+  text-decoration:none;border:1.5px solid rgba(0,51,102,.22);border-radius:999px;padding:3px 10px;background:rgba(0,51,102,.04)}
+a.ctvlink:hover{background:rgba(0,51,102,.10);border-color:var(--forest2)}
+
+/* ---- route map --------------------------------------------------------- */
+.routemap{height:300px;border-radius:16px;overflow:hidden;border:1.5px solid var(--paper);box-shadow:var(--shadow-sm);margin:18px 0 6px;background:var(--paper)}
+.routelegend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--ink60);margin:0 0 4px}
+.routelegend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.pin{width:26px!important;height:26px!important;margin:-13px 0 0 -13px!important;border-radius:50%;background:var(--ember);color:#fff;border:2px solid #fff;
+  font:600 12.5px/22px 'Oswald',sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.pin.d2{background:var(--forest2)}
+.pin.home{background:var(--forest);font-size:13px}
+.pin.stay{background:var(--gold);color:var(--ink)}
+.leaflet-popup-content{font-family:'Source Sans 3',sans-serif;font-size:13.5px;margin:10px 14px}
+.leaflet-popup-content b{font-family:'Oswald',sans-serif;font-weight:600;font-size:14.5px;color:var(--ink)}
+
+/* ---- also happening ---------------------------------------------------- */
+.happening{margin:34px 0 0}
+.happening .hhdr{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.happening h2{font-family:'Oswald',sans-serif;font-size:18px;letter-spacing:.12em;color:var(--ember);margin:0}
+.happening .sub{font-size:13px;color:var(--ink60);margin:2px 0 10px}
+.evlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ev{display:flex;gap:12px;background:#fff;border:1.5px solid var(--paper);border-radius:14px;padding:11px 13px;box-shadow:var(--shadow-sm);min-width:0}
+.ev .dt{flex:none;width:50px;text-align:center;border-radius:10px;background:var(--forest);color:var(--cream);padding:5px 0 6px;font-family:'Oswald',sans-serif;line-height:1.05;align-self:flex-start}
+.ev .dt .m{font-size:10.5px;letter-spacing:.12em;opacity:.85}
+.ev .dt .d{font-size:21px;font-weight:600}
+.ev .dt .w{font-size:9.5px;letter-spacing:.1em;opacity:.8}
+.ev .eb{min-width:0}
+.ev h4{margin:0 0 2px;font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;line-height:1.25;color:var(--ink)}
+.ev .em{font-size:12.5px;color:var(--ink60);margin:0 0 6px;overflow:hidden;text-overflow:ellipsis}
+.ev .el{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px}
+.ev .el a{color:var(--forest2)}
+.ev .el button{border:none;background:none;padding:0;font:inherit;font-size:12.5px;color:var(--ember);font-weight:600;cursor:pointer;text-decoration:underline}
+
+/* ---- built on CTvisit -------------------------------------------------- */
+.about{margin:46px 0 0;background:var(--forest);color:var(--cream);border-radius:20px;padding:26px 24px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.about:before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.35),rgba(217,164,65,0) 70%)}
+.about .kick{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.2em;color:var(--gold);margin:0}
+.about h2{font-family:'Oswald',sans-serif;font-weight:600;font-size:25px;line-height:1.2;margin:6px 0 4px;letter-spacing:.02em}
+.about .intro{margin:0 0 18px;font-size:15px;opacity:.88;max-width:600px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:12px 12px 10px}
+.stat b{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:26px;line-height:1.05;color:var(--gold)}
+.stat span{font-size:12.5px;opacity:.85;line-height:1.3;display:block;margin-top:3px}
+.hows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 18px}
+.how h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;margin:0 0 3px;color:#fff}
+.how p{margin:0;font-size:13.5px;opacity:.82;line-height:1.45}
+.about .cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.about .cta a{font-family:'Oswald',sans-serif;letter-spacing:.1em;font-size:13px;text-decoration:none;border-radius:11px;padding:10px 16px}
+.about .cta a.p{background:var(--gold);color:var(--ink)}
+.about .cta a.s{border:1.5px solid rgba(255,255,255,.35);color:var(--cream)}
+.about .cta a:hover{filter:brightness(1.08)}
+@media (max-width:640px){
+  .evlist{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hows{grid-template-columns:1fr;gap:12px}
+  .routemap{height:230px}
+  .about{padding:22px 18px 20px}
+}
+
 footer.site{margin-top:40px;border-top:1.5px solid var(--paper);padding-top:16px;font-size:12.5px;color:var(--ink60)}
 footer.site a{color:var(--forest2)}
 @media (max-width:560px){
@@ -166,7 +246,7 @@ footer.site a{color:var(--forest2)}
   .nearbtn{flex-basis:100%;justify-content:center;padding:11px 14px}
 }
 @media print{
-  .panel,.modes,.toolbar,.acts,footer.site .noprint,.surprisebar{display:none!important}
+  .panel,.modes,.toolbar,.acts,footer.site .noprint,.surprisebar,.routemap,.routelegend,.about,.summary,.weather,.ev .el{display:none!important}
   .hero{background:#fff;color:var(--forest);border-radius:0;padding:10px 0}
   .poweredby,.brand .wordmark .alt{color:var(--ember)}
   body{background:#fff}
@@ -281,6 +361,22 @@ footer.site a{color:var(--forest2)}
   <p class="tagline" id="surpriseNote"></p>
 </section>
 
+<section class="about" id="about" aria-labelledby="aboutH">
+  <p class="kick">BUILT ON CONNECTICUT'S OFFICIAL TOURISM DATA</p>
+  <h2 id="aboutH">Every plan starts with CTvisit — and sends people back to it.</h2>
+  <p class="intro">BuzzCT turns the state's listings and event calendar into a ready-to-go day trip, so more people get out and see more of Connecticut.</p>
+  <div class="stats" id="aboutStats"></div>
+  <div class="hows">
+    <div class="how"><h3>STARTS FROM YOUR TOWN</h3><p>Pick any of Connecticut's 169 towns and a drive time. The route moves forward from stop to stop instead of doubling back.</p></div>
+    <div class="how"><h3>READS THE FORECAST</h3><p>Rain on Saturday? Outdoor picks shift to the drier day and indoor spots step up, with a note on each card saying why.</p></div>
+    <div class="how"><h3>LINKS BACK TO THE SOURCE</h3><p>Every CTvisit listing and event links to its CTvisit page for hours, tickets and details, tagged so the visit shows up in CTvisit's analytics.</p></div>
+  </div>
+  <div class="cta">
+    <a class="p" href="#" id="aboutPlan">PLAN AN ADVENTURE</a>
+    <a class="s" href="https://tally.so/r/mJrv17" rel="noopener" target="_blank">PARTNER WITH CONNECTICUT BUZZ ↗</a>
+  </div>
+</section>
+
 <footer class="site">
   <p><strong>BuzzCT</strong> · a <a href="https://connecticutbuzz.com" rel="noopener">Connecticut Buzz</a> project. Place &amp; event data sourced from <a href="https://ctvisit.com" rel="noopener">CTvisit.com</a> (CT Office of Tourism), refreshed nightly. Hours, prices, and conditions change — always check the venue link before you go. Outdoor activities at your own risk.</p>
   <p class="noprint" id="datastamp"></p>
@@ -363,6 +459,39 @@ function refineTOD(x){
   if(x.type==="food"||x.type==="drink")x.timeOfDay=["afternoon","evening"];
   else x.timeOfDay=["morning","afternoon"];
 }
+/* ---- art + description hygiene -------------------------------------------
+   The pipeline's image classifier falls back to "hike" when it can't place a
+   listing, so ~300 restaurants, bars and inns were drawn as mountains (and,
+   via TOD_BY_CAT, timed like trails). Food, drink and lodging only take art
+   from their own family. Runs before refineTOD so the timing follows suit. */
+const FOOD_ART=new Set(["restaurant","cafe","winery","brewery","food-drink","farm","market"]);
+PLACES.forEach(p=>{
+  if(p.type==="food"&&!FOOD_ART.has(p.imageCategory))p.imageCategory="restaurant";
+  else if(p.type==="drink"&&!["brewery","winery","cafe"].includes(p.imageCategory))p.imageCategory="brewery";
+  else if(p.type==="lodging"&&!["lodging","beach","water"].includes(p.imageCategory))p.imageCategory="lodging";
+  /* same fallback hit ~120 indoor attractions (antique shops, galleries, a spa,
+     a hockey team) — which also made them look "outdoor" to the rain logic */
+  else if(p.type==="attraction"&&p.imageCategory==="hike"){
+    const n=p.name;
+    if(/antique|shop|galler|auction|chocolat|confection|boutique|store|market|coins|rugs|book|design|vintage|collectib/i.test(n))p.imageCategory="shopping";
+    else if(/\bfarms?\b|orchard|vineyard/i.test(n))p.imageCategory="farm";
+    else if(/hockey|wolfpack|yard goats|stadium|arena|speedway|raceway/i.test(n))p.imageCategory="sports";
+    else if(/\bspa\b|salon|escape room|bowling|cinema|theat/i.test(n))p.imageCategory="generic";
+  }
+});
+/* Wikidata descriptions are catalogue labels: ~1,750 of them read "mountain in
+   Connecticut, United States of America". Strip the location boilerplate, keep
+   what's left if it says something ("Lighthouse built 1805"), and mark the rest
+   as thin so the planner reaches for them less often. */
+function tidyWikiDesc(s){
+  let t=String(s||"").trim()
+    .replace(/,?\s*(in\s+)?(Connecticut)?,?\s*(the\s+)?United States( of America)?\.?$/i,"")
+    .replace(/,?\s*Connecticut\.?$/i,"")
+    .replace(/\s+(in|of|located)\s*$/i,"").trim();
+  if(t.split(/\s+/).length<3)return"";
+  return t.charAt(0).toUpperCase()+t.slice(1)+(/[.!?]$/.test(t)?"":".");
+}
+PLACES.forEach(p=>{if(p.source==="wikidata"){const t=tidyWikiDesc(p.description);p.thin=!t;p.description=t}});
 PLACES.forEach(refineTOD);
 /* ---- seasonality refinement ----------------------------------------------
    The source tags nearly every place as all-four-seasons, so date-bound spots
@@ -391,6 +520,14 @@ const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 function hav(a,b,c,d){const R=3959,t=x=>x*Math.PI/180,p=t(c-a),q=t(d-b),h=Math.sin(p/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(q/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function seasonOf(d){const m=d.getMonth();return m<2||m===11?"winter":m<5?"spring":m<8?"summer":"fall"}
 function fmtDate(iso){if(!iso)return"";const d=new Date(iso);return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})+(d.getHours()||d.getMinutes()?" · "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):"")}
+/* Multi-day runs (exhibits, light shows) read "Dec 4 – Dec 27" rather than
+   just their opening night; one-offs keep the day and time. */
+function eventWhen(e){
+  const s=e.dates.start?new Date(e.dates.start):null,en=e.dates.end?new Date(e.dates.end):null;
+  if(!s)return"";
+  if(en&&en-s>20*36e5){const f=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});return s<new Date()?`Through ${f(en)}`:`${f(s)} – ${f(en)}`}
+  return fmtDate(e.dates.start);
+}
 /* weather bias: when rain is likely, down-weight (don't ban) outdoor picks */
 const WEATHER={active:false,rainy:false,label:"",day:"",prob:0};
 /* Outdoor picks are scaled by how pleasant that specific day is. `dayIdx` is
@@ -417,7 +554,7 @@ function sourceW(x){
   if(x.curated)return x.weight||6;
   switch(x.source){
     case "ctvisit": return 1;
-    case "wikidata": return 0.5;
+    case "wikidata": return x.thin?0.12:0.5;
     case "osm": return (x.description||x.website)?0.25:0.05;
     default: return 0.5;
   }
@@ -452,6 +589,15 @@ function pickRouted(arr,prev,prevPt,pools,weighted,dayIdx){
   for(let i=0;i<arr.length;i++){r-=ws[i];if(r<=0)return arr[i]}
   return arr[arr.length-1];
 }
+
+/* ---- outbound links ------------------------------------------------------
+   CTvisit links carry UTM tags so BuzzCT referrals show up as their own line
+   in CTvisit's analytics. bookingUrl arrives either as a string or as a Drupal
+   link object {uri,title} — normalize both. */
+const BUZZ_UTM="utm_source=buzzct&utm_medium=referral&utm_campaign=trip_planner";
+function ctvLink(u){if(!u||!/ctvisit\.com/i.test(u))return u||"";return u+(u.includes("?")?"&":"?")+BUZZ_UTM}
+function linkOf(v){const u=typeof v==="string"?v:(v&&v.uri)||"";return /^https?:\/\//i.test(u)?u:""}
+function isCtv(x){return /ctvisit\.com/i.test(x.url||"")}
 
 /* ====================== filter state ====================== */
 const state={mode:"day",who:"any",cost:"any",slots:{},locked:new Set()};
@@ -640,7 +786,7 @@ function slotsFor(mode){
 function candidates(slot,pools,anchor,exclude){
   const {places,events}=pools;let out=[];
   const want=new Set(slot.want);
-  if(want.has("event")) out=out.concat(events.filter(e=>e.timeOfDay.includes(slot.tod||"afternoon")&&costOK(e,"event")));
+  if(want.has("event")) out=out.concat(events.filter(e=>e.timeOfDay.includes(slot.tod||"afternoon")&&costOK(e,"event")&&eventFitsSlot(e,slot,pools)));
   out=out.concat(places.filter(p=>want.has(p.type)&&costOK(p,p.type)&&(!slot.tod||p.timeOfDay.includes(slot.tod)||p.type==="food"||p.type==="drink")));
   if(slot.id==="evening"){
     out=out.filter(x=>x.type!=="drink"||state.who!=="family");
@@ -654,6 +800,29 @@ function candidates(slot,pools,anchor,exclude){
     }
   }
   return out
+}
+/* An event only fits a slot on the day that slot is for: in weekend mode a
+   Sunday concert shouldn't land in Saturday afternoon. Week/month day plans
+   keep the whole window (the card shows the date). */
+function eventFitsSlot(e,slot,pools){
+  const di=dayIndexOf(slot);if(di==null)return true;
+  const v=$("#when").value;
+  if(state.mode!=="weekend"&&(v==="week"||v==="month"))return true;
+  const s=new Date(+pools.win.start+di*864e5);
+  return inWindow(e,{start:s,end:new Date(+s+864e5)});
+}
+/* Live events are the one thing a static guide can't offer, and the state's
+   event calendar is the freshest part of the data. Left to the plain weighted
+   draw they almost never surfaced (a few dozen events against ~1,500 places),
+   so when the afternoon slot has any in range it leads with one two times in
+   three. */
+function chooseFor(slot,pool,prev,prevPt,pools,di){
+  if(slot.anchor)return pick(pool,true,di);
+  if(slot.id==="afternoon"){
+    const ev=pool.filter(x=>x.type==="event");
+    if(ev.length&&Math.random()<0.65)return pickRouted(ev,prev,prevPt,pools,true,di);
+  }
+  return pickRouted(pool,prev,prevPt,pools,true,di);
 }
 function buildPlan(keepLocked){
   const pools=basePools(),slots=slotsFor(state.mode),used=new Set();
@@ -674,7 +843,7 @@ function buildPlan(keepLocked){
     const preferred=cands.filter(audiencePrefer);
     const pool=preferred.length>=3?preferred:cands;
     const di=dayIndexOf(slot);
-    const chosen=slot.anchor?pick(pool,true,di):pickRouted(pool,prev,prevPt,pools,true,di);
+    const chosen=chooseFor(slot,pool,prev,prevPt,pools,di);
     if(chosen){state.slots[slot.key]=chosen.id;used.add(chosen.id);if(chosen.lat){prevPt=prev;prev=chosen}}
   }
   renderPlan(pools)
@@ -690,7 +859,7 @@ function stampRow(x,season){
   else st.push(`<span class="stamp">${x.seasons.map(s=>STAMP_SEASON[s]||s.toUpperCase()).join(" · ")}</span>`);
   if(x.cost==="free")st.push('<span class="stamp">FREE</span>');
   else if(x.cost==="paid")st.push('<span class="stamp">PAID</span>');
-  if(x.type==="event"&&x.dates.start)st.push(`<span class="stamp">${esc(fmtDate(x.dates.start))}</span>`);
+  if(x.type==="event"&&x.dates.start)st.push(`<span class="stamp">${esc(eventWhen(x))}</span>`);
   else if(x.durationMin)st.push(`<span class="stamp">~${x.durationMin>=120?Math.round(x.durationMin/60)+" HR":x.durationMin+" MIN"}</span>`);
   if(x.audience.family)st.push('<span class="stamp">FAMILY</span>');
   if(x.audience.adults21)st.push('<span class="stamp">21+</span>');
@@ -703,14 +872,16 @@ function cardHTML(x,slot,pools,withActs,legTxt){
   const locked=slot&&state.locked.has(slot.key);
   /* places link straight to the business / government site; events link to the
      ctvisit event page (the always-current source) plus tickets when available */
-  const info=x.type==="event"
-    ?(x.url?`<a class="srclink" href="${esc(x.url)}" rel="noopener" target="_blank">Event info ↗</a>`:"")+
-     (x.bookingUrl?`<a class="srclink" href="${esc(x.bookingUrl)}" rel="noopener" target="_blank">Tickets ↗</a>`:"")
-    :(x.website?`<a class="srclink" href="${esc(x.website)}" rel="noopener" target="_blank">Website ↗</a>`:"");
+  const tix=x.type==="event"?linkOf(x.bookingUrl):"";
+  const site=x.type==="event"?"":linkOf(x.website);
+  const info=(isCtv(x)?`<a class="ctvlink" href="${esc(ctvLink(x.url))}" rel="noopener" target="_blank" data-ctv="${esc(x.id)}">${x.type==="event"?"Event on CTvisit":"See on CTvisit"} ↗</a>`:"")+
+     (tix?`<a class="srclink" href="${esc(tix)}" rel="noopener" target="_blank">Tickets ↗</a>`:"")+
+     (site?`<a class="srclink" href="${esc(site)}" rel="noopener" target="_blank">Website ↗</a>`:"")+
+     (!isCtv(x)&&x.type==="event"&&x.url?`<a class="srclink" href="${esc(x.url)}" rel="noopener" target="_blank">Event info ↗</a>`:"");
   return`<article class="card" data-key="${slot?slot.key:""}">
   <div class="art">${artBlock(x.type==="event"?x.eventType:x.imageCategory)}</div>
   <div class="body">
-    ${slot?`<p class="slotlab">${slot.label}</p>`:""}
+    ${slot?`<p class="slotlab">${slot.n?`<span class="num${/^d2-/.test(slot.key)?" d2":""}">${slot.n}</span>`:""}${slot.label}</p>`:""}
     <h3>${esc(x.name)}</h3>
     <p class="meta">${esc(x.town||x.venue||"Connecticut")}${dist!==null?` · ~${dist} mi away`:""}${x.type==="event"&&x.venue?` · ${esc(x.venue)}`:""}</p>
     ${legTxt?`<p class="route">↳ ${esc(legTxt)}</p>`:""}
@@ -757,6 +928,9 @@ function renderPlan(pools){
      const x=byId[state.slots[slot.key]];
      if(x&&x.lat){const from=p||{lat:pools.olat,lng:pools.olng};dayTotals[d]=(dayTotals[d]||0)+hav(from.lat,from.lng,x.lat,x.lng);p=x}
    }}
+  /* number the stops in visiting order so cards and map pins match */
+  let n=0;for(const slot of slots){slot.n=state.slots[slot.key]&&slot.id!=="stay"?++n:null}
+  if(Object.keys(state.slots).length)html+=`<div class="routemap" id="routemap" role="img" aria-label="Map of the planned route"></div><div class="routelegend" id="routelegend"></div>`;
   let prev=null;
   for(const slot of slots){
     if(slot.day!==day){day=slot.day;prev=null;
@@ -769,12 +943,102 @@ function renderPlan(pools){
       html+=cardHTML(x,slot,pools,true,legTxt);filled++}
     else html+=`<div class="empty"><strong>${slot.label}:</strong> nothing matches these filters — try a longer drive or different dates.</div>`
   }
+  html+=happeningHTML(pools);
+  if(routeMap){routeMap.remove();routeMap=null}
   $("#plan").innerHTML=html;
   $("#shuffleAll").disabled=$("#share").disabled=$("#print").disabled=!filled;
-  $("#poolnote").textContent=`${pools.places.length} places + ${pools.events.length} events within range`;
+  $("#poolnote").textContent=`${pools.places.length.toLocaleString()} places + ${pools.events.length} events within range`;
   document.querySelectorAll("#plan .shuffle").forEach(b=>b.onclick=()=>{shuffleSlot(b.dataset.key)});
   document.querySelectorAll("#plan .lock").forEach(b=>b.onclick=()=>{
     const k=b.dataset.key;state.locked.has(k)?state.locked.delete(k):state.locked.add(k);renderPlan(basePools())});
+  document.querySelectorAll("#plan .swapin").forEach(b=>b.onclick=()=>swapInEvent(b.dataset.id));
+  if(filled)drawRouteMap(pools,slots);
+}
+
+/* ---- also happening ------------------------------------------------------
+   The plan shows one or two events at most; the state calendar usually has
+   dozens in range. List the soonest few beneath the plan, each one swappable
+   into the itinerary, with the rest a click away on CTvisit. */
+function happeningHTML(pools){
+  const inPlan=new Set(Object.values(state.slots));
+  const evs=pools.events.filter(e=>!inPlan.has(e.id)&&costOK(e,"event"))
+    .map(e=>({e,mi:hav(pools.olat,pools.olng,e.lat,e.lng),t:Math.max(+new Date(e.dates.start),+pools.win.start)}))
+    .map(o=>(o.run=(+new Date(o.e.dates.end||o.e.dates.start)-+new Date(o.e.dates.start))>3*864e5,o))
+    /* one-off happenings first (a concert this Saturday), then the long runs
+       (exhibits, light shows) that are on all month anyway */
+    .sort((a,b)=>a.run-b.run||a.t-b.t||a.mi-b.mi).slice(0,6);
+  if(!evs.length)return"";
+  const town=$("#town").value||"you";
+  const item=({e,mi})=>{
+    const d=new Date(Math.max(+new Date(e.dates.start),+pools.win.start));
+    const tix=linkOf(e.bookingUrl);
+    return`<div class="ev"><div class="dt" aria-hidden="true"><div class="m">${d.toLocaleDateString("en-US",{month:"short"}).toUpperCase()}</div><div class="d">${d.getDate()}</div><div class="w">${d.toLocaleDateString("en-US",{weekday:"short"}).toUpperCase()}</div></div>
+      <div class="eb"><h4>${esc(e.name)}</h4><p class="em">${esc(e.town||"")}${e.venue?" · "+esc(e.venue):""} · ~${Math.round(mi)} mi · ${esc(eventWhen(e))}</p>
+      <div class="el">${isCtv(e)?`<a href="${esc(ctvLink(e.url))}" rel="noopener" target="_blank" data-ctv="${esc(e.id)}">On CTvisit ↗</a>`:""}${tix?`<a href="${esc(tix)}" rel="noopener" target="_blank">Tickets ↗</a>`:""}<button type="button" class="swapin" data-id="${esc(e.id)}">Add to my plan</button></div></div></div>`};
+  return`<section class="happening" aria-labelledby="hapH"><div class="hhdr"><h2 id="hapH">ALSO HAPPENING NEAR ${esc(town.toUpperCase())}</h2>
+    <a class="ctvlink" href="${esc(ctvLink("https://ctvisit.com/events"))}" rel="noopener" target="_blank">All CT events on CTvisit ↗</a></div>
+    <p class="sub">${pools.events.length} event${pools.events.length===1?"":"s"} on the state calendar within your drive time and dates. A few worth the trip:</p>
+    <div class="evlist">${evs.map(item).join("")}</div></section>`;
+}
+/* Put a listed event into the plan: the afternoon or evening slot of its own
+   day, whichever its start time suits, and lock it so a shuffle keeps it. */
+function swapInEvent(id){
+  const e=byId[id];if(!e)return;
+  const pools=basePools(),slots=slotsFor(state.mode);
+  const fits=slots.filter(sl=>sl.want.includes("event")&&eventFitsSlot(e,sl,pools));
+  const slot=fits.find(sl=>e.timeOfDay.includes(sl.tod))||fits[0];
+  if(!slot)return;
+  state.slots[slot.key]=e.id;state.locked.add(slot.key);
+  renderPlan(pools);
+  const card=document.querySelector(`#plan .card[data-key="${slot.key}"]`);
+  if(card&&card.scrollIntoView)card.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ---- route map -------------------------------------------------------------
+   Leaflet + OpenStreetMap tiles, loaded only once a plan exists so the
+   first paint stays as fast as before. If the CDN is unreachable the map
+   quietly removes itself and the plan reads exactly as it did. */
+let routeMap=null,leafletP=null;
+function loadLeaflet(){
+  if(window.L)return Promise.resolve();
+  if(leafletP)return leafletP;
+  leafletP=new Promise((res,rej)=>{
+    const c=document.createElement("link");c.rel="stylesheet";c.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(c);
+    const sc=document.createElement("script");sc.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    sc.onload=()=>res();sc.onerror=()=>{leafletP=null;rej()};document.head.appendChild(sc);
+  });
+  return leafletP;
+}
+async function drawRouteMap(pools,slots){
+  const el=$("#routemap");if(!el)return;
+  try{await loadLeaflet()}catch(e){el.remove();const lg=$("#routelegend");if(lg)lg.remove();return}
+  if(!document.body.contains(el))return; /* a newer render replaced it while loading */
+  if(routeMap){routeMap.remove();routeMap=null}
+  const m=L.map(el,{scrollWheelZoom:false,zoomSnap:0.25});routeMap=m;
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(m);
+  const home=[pools.olat,pools.olng],bounds=[home];
+  const pin=(cls,txt)=>L.divIcon({className:"pin "+cls,html:txt,iconSize:[26,26]});
+  L.marker(home,{icon:pin("home","⌂"),title:"Start: "+($("#town").value||"")}).addTo(m).bindPopup(`<b>Start</b><br>${esc($("#town").value||"")}`);
+  const COL={1:"#C75B2B",2:"#2C5F8A"};const days=new Set();
+  let line=[home],dayN=null,stay=null;
+  const flush=()=>{if(line.length>1)L.polyline(line,{color:COL[dayN]||COL[1],weight:4,opacity:.85,dashArray:dayN===2?"8 7":null}).addTo(m)};
+  for(const slot of slots){
+    const x=byId[state.slots[slot.key]];if(!x||!x.lat)continue;
+    if(slot.id==="stay"){stay=x;continue}
+    const d=+(/^d(\d)/.exec(slot.key)||[0,1])[1];
+    if(d!==dayN){flush();dayN=d;line=[home];days.add(d)}
+    line.push([x.lat,x.lng]);bounds.push([x.lat,x.lng]);
+    L.marker([x.lat,x.lng],{icon:pin(d===2?"d2":"",String(slot.n)),title:x.name}).addTo(m)
+      .bindPopup(`<b>${esc(x.name)}</b><br>${esc(slot.label.toLowerCase().replace(/^./,c=>c.toUpperCase()))} · ${esc(x.town||"")}`);
+  }
+  flush();
+  if(stay){bounds.push([stay.lat,stay.lng]);L.marker([stay.lat,stay.lng],{icon:pin("stay","★"),title:stay.name}).addTo(m).bindPopup(`<b>${esc(stay.name)}</b><br>Where to stay · ${esc(stay.town||"")}`)}
+  m.fitBounds(bounds,{padding:[34,34],maxZoom:13});
+  const lg=$("#routelegend");
+  if(lg)lg.innerHTML=days.size>1
+    ?`<span><i style="background:${COL[1]}"></i>Saturday</span><span><i style="background:${COL[2]}"></i>Sunday</span>${stay?"<span>★ Where to stay</span>":""}<span>⌂ ${esc($("#town").value||"Start")}</span>`
+    :`<span>⌂ ${esc($("#town").value||"Start")}</span><span>Numbers match the stops below</span>`;
 }
 function shuffleSlot(key){
   const pools=basePools(),slots=slotsFor(state.mode),slot=slots.find(s=>s.key===key);
@@ -789,7 +1053,7 @@ function shuffleSlot(key){
   }
   const cands=candidates(slot,pools,slot.anchor?null:prev,used);
   const di=dayIndexOf(slot);
-  const chosen=slot.anchor?pick(cands,true,di):pickRouted(cands,prev,prevPt,pools,true,di);
+  const chosen=chooseFor(slot,cands,prev,prevPt,pools,di);
   if(chosen){state.slots[key]=chosen.id;renderPlan(pools)}
   else{delete state.slots[key];renderPlan(pools)}
 }
@@ -1061,6 +1325,17 @@ function initTownPicker(){
     w.style.color="var(--ember)";w.style.fontWeight="600";
     w.textContent=`⚠ Event data is ${Math.round(ageDays)} days old — newer events may be missing. Run the refresh pipeline (or check the nightly job).`;
     document.querySelector("footer.site").prepend(w);
+  }
+  /* partner panel: live counts from the same data the planner uses */
+  {
+    const ctv=PLACES.filter(p=>p.source==="ctvisit").length;
+    const towns=new Set(PLACES.map(p=>p.town).filter(t=>TOWNS[t])).size;
+    const regions=new Set(PLACES.filter(p=>p.source==="ctvisit").map(p=>p.region).filter(Boolean)).size;
+    const tiles=[[ctv.toLocaleString(),"CTvisit listings in every plan"],[EVENTS.length.toLocaleString(),"live events from the state calendar"],
+      [towns.toLocaleString(),`towns covered${regions?` across ${regions} tourism regions`:""}`],["Nightly","automatic refresh from CTvisit"]];
+    $("#aboutStats").innerHTML=tiles.map(([b,t])=>`<div class="stat"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("");
+    $("#aboutPlan").onclick=e=>{e.preventDefault();setFiltersCollapsed(false);setMode(state.mode==="surprise"?"day":state.mode);
+      window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("#townSearch").focus({preventScroll:true}),500)};
   }
   restoreState();
   ensureWeather();
