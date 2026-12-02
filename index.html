@@ -169,6 +169,47 @@ a.srclink{color:var(--forest2);font-size:13px;align-self:center}
 .surprisebar{display:flex;gap:8px;justify-content:center;margin:14px 0}
 .tagline{font-size:13px;color:var(--ink60);text-align:center;margin:4px 0 0}
 
+/* ---- quick starts (hero) ------------------------------------------------ */
+.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:14px auto 0;max-width:720px}
+.quick .qlab{white-space:nowrap;flex:none;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.18em;color:#8A7A52;align-self:center;margin-right:2px}
+.quick a{font-size:13px;font-weight:600;color:var(--forest);text-decoration:none;background:#FCFAF1;border:1.5px solid var(--paper);border-radius:999px;padding:5px 12px;transition:.15s}
+.quick a:hover{border-color:var(--ember);color:var(--ember)}
+/* ---- trail picker ---------------------------------------------------------- */
+.trailpick{margin:14px 0 2px}
+.trailpick .tlab{font-family:'Oswald',sans-serif;font-size:11.5px;letter-spacing:.14em;color:var(--forest);margin:0 0 7px}
+.trailpick .tlab a{color:var(--forest2);letter-spacing:.04em;font-family:'Source Sans 3',sans-serif;font-size:12.5px;margin-left:6px}
+.tchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px}
+.tchip{display:flex;align-items:center;gap:9px;text-align:left;background:#FCFAF1;border:1.5px solid var(--paper);border-radius:13px;padding:9px 11px;cursor:pointer;font:inherit;color:var(--ink);transition:.15s}
+.tchip:hover{border-color:var(--forest2)}
+.tchip[aria-pressed=true]{border-color:var(--ember);background:#fff;box-shadow:0 0 0 3px rgba(199,91,43,.15)}
+.tchip .ti{font-size:22px;line-height:1}
+.tchip b{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:14px;letter-spacing:.03em;line-height:1.2}
+.tchip span.c{display:block;font-size:12px;color:var(--ink60)}
+.tchip[disabled]{opacity:.45;cursor:default}
+.trailnote{font-size:13.5px;color:var(--ink60);margin:2px 0 4px}
+.trailnote a{color:var(--forest2);font-weight:600}
+/* ---- take it with you ------------------------------------------------------ */
+.takeit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0}
+.takeit .tk{display:inline-flex;align-items:center;gap:6px;font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.08em;color:var(--forest);
+  background:#fff;border:1.5px solid var(--forest);border-radius:10px;padding:7px 12px;text-decoration:none;cursor:pointer}
+.takeit .tk:hover{background:var(--forest);color:var(--cream)}
+/* ---- embed mode (?embed=1) -------------------------------------------------- */
+.embed .hero{padding:12px 16px 10px}
+.embed .hero .logo,.embed .hero .lede,.embed .hero .rule,.embed .quick,.embed .about{display:none!important}
+.embed .brand .brandname{font-size:22px}
+.embed .brand .brandname a{color:inherit;text-decoration:none}
+.embed footer.site{margin-top:20px}
+/* ---- embed box in partner panel ------------------------------------------- */
+.embedbox{margin:0 0 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:13px;padding:0 14px}
+.embedbox summary{cursor:pointer;font-family:'Oswald',sans-serif;letter-spacing:.12em;font-size:13px;color:var(--gold);padding:12px 0;list-style:none}
+.embedbox summary::-webkit-details-marker{display:none}
+.embedbox summary:after{content:" +";}
+.embedbox[open] summary:after{content:" –"}
+.embedbox p{margin:0 0 8px;font-size:13.5px;opacity:.88}
+.embedbox pre{white-space:pre-wrap;word-break:break-all;background:rgba(0,0,0,.25);border-radius:9px;padding:10px 12px;font-size:12px;margin:0 0 8px;color:#F5EFDC}
+.embedbox code{background:rgba(0,0,0,.25);border-radius:5px;padding:1px 5px;font-size:12px;word-break:break-all}
+.embedbox button{font-family:'Oswald',sans-serif;letter-spacing:.1em;font-size:12px;background:var(--gold);border:none;border-radius:8px;padding:7px 12px;cursor:pointer;color:var(--ink);margin:0 0 14px}
+
 /* ---- card numbers + CTvisit link --------------------------------------- */
 .slotlab .num{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ember);color:#fff;
   font-size:10.5px;letter-spacing:0;margin-right:6px;vertical-align:1px}
@@ -217,7 +258,7 @@ a.ctvlink:hover{background:rgba(0,51,102,.10);border-color:var(--forest2)}
 .stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:12px 12px 10px}
 .stat b{display:block;font-family:'Oswald',sans-serif;font-weight:600;font-size:26px;line-height:1.05;color:var(--gold)}
 .stat span{font-size:12.5px;opacity:.85;line-height:1.3;display:block;margin-top:3px}
-.hows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 18px}
+.hows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 18px}
 .how h3{font-family:'Oswald',sans-serif;font-weight:600;font-size:15px;letter-spacing:.06em;margin:0 0 3px;color:#fff}
 .how p{margin:0;font-size:13.5px;opacity:.82;line-height:1.45}
 .about .cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -230,6 +271,11 @@ a.ctvlink:hover{background:rgba(0,51,102,.10);border-color:var(--forest2)}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hows{grid-template-columns:1fr;gap:12px}
   .routemap{height:230px}
+  .tchips{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .tchip{padding:8px 9px;gap:7px}.tchip .ti{font-size:19px}.tchip b{font-size:13px}.tchip span.c{font-size:11.5px}
+  .quick{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+  .quick::-webkit-scrollbar{display:none}
+  .quick a{white-space:nowrap;flex:none}
   .about{padding:22px 18px 20px}
 }
 
@@ -246,7 +292,7 @@ footer.site a{color:var(--forest2)}
   .nearbtn{flex-basis:100%;justify-content:center;padding:11px 14px}
 }
 @media print{
-  .panel,.modes,.toolbar,.acts,footer.site .noprint,.surprisebar,.routemap,.routelegend,.about,.summary,.weather,.ev .el{display:none!important}
+  .panel,.modes,.toolbar,.acts,footer.site .noprint,.surprisebar,.routemap,.routelegend,.about,.summary,.weather,.ev .el,.quick,.trailpick,.takeit{display:none!important}
   .hero{background:#fff;color:var(--forest);border-radius:0;padding:10px 0}
   .poweredby,.brand .wordmark .alt{color:var(--ember)}
   body{background:#fff}
@@ -264,11 +310,19 @@ footer.site a{color:var(--forest2)}
       <div id="wordmark" style="display:none;flex-direction:column;align-items:center">
         <span class="wordmark">BUZZ<span class="alt">CT</span></span>
       </div>
-      <h1 class="brandname">Buzz<span class="alt">CT</span></h1>
+      <h1 class="brandname"><a href="https://buzzct.com/" target="_top" style="color:inherit;text-decoration:none">Buzz<span class="alt">CT</span></a></h1>
     </div>
     <p class="poweredby">Powered by <a href="https://www.ctvisit.com" rel="noopener">CTvisit</a></p>
     <p class="lede" id="lede">Plan an adventure and discover more of the Connecticut around you.</p>
     <div class="rule" role="presentation"></div>
+    <nav class="quick" id="quick" aria-label="Try a ready-made plan">
+      <span class="qlab">TRY ONE</span>
+      <a href="?town=New%20Haven&amp;mode=trail&amp;trail=pizza&amp;drive=30&amp;go=1">🍕 Pizza Trail from New Haven</a>
+      <a href="?town=New%20York%20City%2C%20NY&amp;mode=weekend&amp;drive=120&amp;go=1">🗽 Weekend escape from NYC</a>
+      <a href="?town=Stonington&amp;mode=weekend&amp;who=family&amp;drive=30&amp;go=1">⚓ Family weekend near Mystic</a>
+      <a href="?town=Litchfield&amp;mode=trail&amp;trail=wine&amp;drive=45&amp;go=1">🍷 Litchfield Hills wine run</a>
+      <a href="?town=Hartford&amp;mode=trail&amp;trail=ct250&amp;drive=45&amp;go=1">🇺🇸 CT250 history day</a>
+    </nav>
   </div>
 </header>
 
@@ -304,6 +358,8 @@ footer.site a{color:var(--forest2)}
         <option value="45">45 min</option>
         <option value="60">1 hour</option>
         <option value="90">1.5 hours</option>
+        <option value="120">2 hours</option>
+        <option value="150">2.5 hours</option>
       </select></div>
     <div class="field"><label for="when">WHEN</label>
       <select id="when">
@@ -334,10 +390,15 @@ footer.site a{color:var(--forest2)}
 <div class="modes" role="group" aria-label="Mode">
   <button class="mode" data-m="day" aria-pressed="true">PLAN MY DAY</button>
   <button class="mode" data-m="weekend" aria-pressed="false">PLAN A WEEKEND</button>
+  <button class="mode" data-m="trail" aria-pressed="false">FOLLOW A TRAIL</button>
   <button class="mode" data-m="surprise" aria-pressed="false">SURPRISE ME</button>
 </div>
 
 <section id="planner">
+  <div class="trailpick" id="trailPick" hidden>
+    <p class="tlab">PICK ONE OF CONNECTICUT'S OFFICIAL TRAILS<a href="https://ctvisit.com/food-drink-trails?utm_source=buzzct&amp;utm_medium=referral&amp;utm_campaign=trip_planner" rel="noopener" target="_blank">about the trails ↗</a></p>
+    <div class="tchips" id="trailChips"></div>
+  </div>
   <div class="toolbar">
     <button class="btn primary" id="build">BUILD MY ADVENTURE</button>
     <button class="btn" id="shuffleAll" disabled>SHUFFLE UNLOCKED</button>
@@ -367,10 +428,18 @@ footer.site a{color:var(--forest2)}
   <p class="intro">BuzzCT turns the state's listings and event calendar into a ready-to-go day trip, so more people get out and see more of Connecticut.</p>
   <div class="stats" id="aboutStats"></div>
   <div class="hows">
-    <div class="how"><h3>STARTS FROM YOUR TOWN</h3><p>Pick any of Connecticut's 169 towns and a drive time. The route moves forward from stop to stop instead of doubling back.</p></div>
+    <div class="how"><h3>STARTS WHERE YOU ARE</h3><p>Any of Connecticut's 169 towns, or New York, Boston and Providence for weekend visitors. The route moves forward from stop to stop instead of doubling back.</p></div>
     <div class="how"><h3>READS THE FORECAST</h3><p>Rain on Saturday? Outdoor picks shift to the drier day and indoor spots step up, with a note on each card saying why.</p></div>
+    <div class="how"><h3>FOLLOWS THE STATE'S TRAILS</h3><p>Pizza, Beer, Wine, Chocolate, Antiques and Cocktail trails plus CT250 sites become a ready-to-drive route from your town.</p></div>
     <div class="how"><h3>LINKS BACK TO THE SOURCE</h3><p>Every CTvisit listing and event links to its CTvisit page for hours, tickets and details, tagged so the visit shows up in CTvisit's analytics.</p></div>
   </div>
+  <details class="embedbox">
+    <summary>PUT BUZZCT ON YOUR SITE</summary>
+    <p>One line of HTML drops the planner onto any page, preset to a town or a trail:</p>
+    <pre id="embedCode">&lt;iframe src="https://buzzct.com/?embed=1&amp;town=Stonington&amp;mode=weekend" title="Plan your Connecticut adventure" width="100%" height="900" style="border:0" loading="lazy"&gt;&lt;/iframe&gt;</pre>
+    <button type="button" id="copyEmbed">COPY EMBED CODE</button>
+    <p>Or link straight to a ready-made plan from a newsletter, social post or campaign page: <code>buzzct.com/?town=New Haven&amp;mode=trail&amp;trail=pizza&amp;go=1</code></p>
+  </details>
   <div class="cta">
     <a class="p" href="#" id="aboutPlan">PLAN AN ADVENTURE</a>
     <a class="s" href="https://tally.so/r/mJrv17" rel="noopener" target="_blank">PARTNER WITH CONNECTICUT BUZZ ↗</a>
@@ -431,6 +500,14 @@ function artBlock(cat){
 
 /* ====================== data + helpers ====================== */
 const PLACES=window.CT_PLACES.items, EVENTS=window.CT_EVENTS.items, TOWNS=window.CT_TOWNS;
+/* Out-of-state starting points: the drive-in markets a weekend visitor comes
+   from. Plans still land inside Connecticut; the weather is read at the
+   nearest CT town, which is where the day actually happens. */
+const VISITOR_ORIGINS={"New York City, NY":[40.758,-73.9855],"Boston, MA":[42.3601,-71.0589],"Providence, RI":[41.824,-71.4128],
+  "Springfield, MA":[42.1015,-72.5898],"White Plains, NY":[41.034,-73.7629]};
+const CT_TOWN_NAMES=Object.keys(TOWNS);
+Object.assign(TOWNS,VISITOR_ORIGINS);
+const isVisitor=t=>!!VISITOR_ORIGINS[t];
 /* ---- time-of-day refinement ----------------------------------------------
    The source data tags every "attraction" as morning+afternoon, which lets
    evening-only spots (cinemas, playhouses, breweries) surface in the morning
@@ -512,7 +589,7 @@ PLACES.forEach(refineSeason);
    outdoor-ness from the (reliable) category instead. Used to gently steer
    suggestions indoors when rain is in the forecast. */
 const OUTDOOR_CATS=new Set(["hike","beach","water","park","garden","farm","lighthouse","festival","market","sports"]);
-PLACES.forEach(p=>{p.outdoor=OUTDOOR_CATS.has(p.imageCategory)});
+PLACES.forEach(p=>{p.outdoor=OUTDOOR_CATS.has(p.imageCategory)&&!(p.tags||[]).includes("Rainy Day Activities")});
 EVENTS.forEach(e=>{e.outdoor=OUTDOOR_CATS.has(e.eventType)});
 const byId={}; PLACES.forEach(p=>byId[p.id]=p); EVENTS.forEach(e=>byId[e.id]=e);
 const $=s=>document.querySelector(s);
@@ -681,10 +758,15 @@ function comfortOf(prob,code,tmax){
   }
   return c;
 }
+function wxPoint(){
+  const t=$("#town").value;
+  if(isVisitor(t)){const[a,b]=TOWNS[t];let best=CT_TOWN_NAMES[0],bd=1e9;for(const n of CT_TOWN_NAMES){const c=TOWNS[n],d=hav(a,b,c[0],c[1]);if(d<bd){bd=d;best=n}}return{ll:TOWNS[best],name:best}}
+  return{ll:origin(),name:t||"Connecticut"};
+}
 async function ensureWeather(){
   const when=$("#when").value;
   WEATHER.days=[];WEATHER.now=null;
-  const [olat,olng]=origin(),win=dateWindow();
+  const [olat,olng]=wxPoint().ll,win=dateWindow();
   const iso=d=>new Date(+d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
   const days=[];for(let t=+win.start;t<+win.end;t+=864e5)days.push(iso(new Date(t)));
   /* Conditions right now go stale; bucket the cache key by 10 minutes so the
@@ -703,7 +785,7 @@ async function ensureWeather(){
     const nowLook=wmoLook(C.weather_code??0,0);
     const now=(C.temperature_2m!=null)
       ? {temp:C.temperature_2m,code:C.weather_code??0,...nowLook,
-         label:$("#town").value||"Connecticut"}
+         label:wxPoint().name}
       : null;
     const out=[];let worst={rainy:false,prob:0,day:"",label:""};
     (D.time||[]).forEach((dt,i)=>{
@@ -778,13 +860,65 @@ function dayIndexOf(slot){
   const m=/^d(\d+)-/.exec(slot&&slot.key||"");
   return m?(+m[1]-1):null;
 }
+/* ---- trails -----------------------------------------------------------------
+   CTvisit tags its official themed trails on each listing. Trail mode turns
+   one into a drivable route from your town: nearest stops first, each hop
+   short and forward, same map and links as a day plan. */
+const TRAILS=[
+  {id:"pizza",tag:"Pizza Trail",label:"CT Pizza Trail",ic:"🍕",url:"https://ctvisit.com/pizzatrailvote"},
+  {id:"beer",tag:"Beer Trail",label:"CT Beer Trail",ic:"🍺",url:"https://ctvisit.com/beer-trail-0",adult:true},
+  {id:"wine",tag:"Wine Trail",label:"CT Wine Trail",ic:"🍷",url:"https://ctvisit.com/wine-trail-0",adult:true},
+  {id:"chocolate",tag:"Chocolate Trail",label:"CT Chocolate Trail",ic:"🍫",url:"https://ctvisit.com/food-drink-trails"},
+  {id:"cocktail",tag:"Signature Cocktail Trail",label:"Signature Cocktail Trail",ic:"🍸",url:"https://ctvisit.com/food-drink-trails",adult:true},
+  {id:"antiques",tag:"Antiques Trail",label:"CT Antiques Trail",ic:"🏺",url:"https://ctvisit.com/articles/hot-trails"},
+  {id:"ct250",tag:"CT250",label:"CT250 history sites",ic:"🇺🇸",url:""}
+];
+const TRAIL_STOPS=4;
+state.trail="pizza";
+function trailOf(){return TRAILS.find(t=>t.id===state.trail)||TRAILS[0]}
+function famOK(p){return state.who!=="family"||!(p.audience.adults21&&!p.audience.family)}
+/* the trail's own umbrella listings ("Connecticut Wine Trail", "Passport to
+   Connecticut Farm Wineries", town = Statewide) aren't places you can drive to */
+function trailAll(T){return PLACES.filter(p=>p.lat&&p.tags.includes(T.tag)&&famOK(p)&&p.town!=="Statewide"&&!/\btrail\b|passport/i.test(p.name))}
+/* Once the stops are picked, visit them nearest-first from home so the route
+   reads as a loop outward instead of zig-zagging. */
+function orderTrail(pools){
+  const keys=slotsFor("trail").map(s=>s.key),xs=keys.map(k=>byId[state.slots[k]]).filter(Boolean);
+  if(xs.length<2||keys.some(k=>state.locked.has(k)))return;
+  let cur={lat:pools.olat,lng:pools.olng};const left=xs.slice(),out=[];
+  while(left.length){let bi=0,bd=1e9;left.forEach((x,i)=>{const d=hav(cur.lat,cur.lng,x.lat,x.lng);if(d<bd){bd=d;bi=i}});cur=left.splice(bi,1)[0];out.push(cur)}
+  keys.forEach((k,i)=>{if(out[i])state.slots[k]=out[i].id;else delete state.slots[k]});
+}
+function trailPool(pools){
+  const T=trailOf(),all=trailAll(T),R=radiusMiles();
+  const near=all.filter(p=>hav(pools.olat,pools.olng,p.lat,p.lng)<=R);
+  pools.trailNear=near.length;
+  if(near.length>=TRAIL_STOPS){pools.trailWide=false;return near}
+  pools.trailWide=true;
+  return all.map(p=>[p,hav(pools.olat,pools.olng,p.lat,p.lng)]).sort((a,b)=>a[1]-b[1]).slice(0,TRAIL_STOPS+4).map(a=>a[0]);
+}
+function paintTrailChips(){
+  const el=$("#trailChips");if(!el)return;
+  const [olat,olng]=origin(),R=radiusMiles(),dr=$("#drive").options[$("#drive").selectedIndex].textContent;
+  el.innerHTML=TRAILS.map(T=>{
+    const all=trailAll(T),n=all.filter(p=>hav(olat,olng,p.lat,p.lng)<=R).length;
+    const blocked=T.adult&&state.who==="family";
+    return`<button type="button" class="tchip" data-t="${T.id}" aria-pressed="${state.trail===T.id}"${blocked?" disabled":""}><span class="ti">${T.ic}</span><span><b>${esc(T.label)}</b><span class="c">${blocked?"21+ only":n?`${n} stop${n>1?"s":""} within ${esc(dr)}`:`${all.length} statewide · nearest shown`}</span></span></button>`}).join("");
+  el.querySelectorAll(".tchip").forEach(b=>b.onclick=()=>{state.trail=b.dataset.t;paintTrailChips();$("#build").click()});
+}
 function slotsFor(mode){
+  if(mode==="trail"){const T=trailOf();return Array.from({length:TRAIL_STOPS},(_,i)=>({id:"trail",key:"t"+(i+1),label:`STOP ${i+1} OF ${TRAIL_STOPS}`,day:T.label.toUpperCase(),want:["trail"],trail:true,near:15}))}
   if(mode==="day")return DAY_SLOTS.map(s=>({...s,key:"d1-"+s.id,day:"YOUR DAY"}));
   const mk=d=>DAY_SLOTS.map(s=>({...s,key:`d${d}-`+s.id,day:d===1?"SATURDAY":"SUNDAY"}));
   return[...mk(1),...mk(2),{id:"stay",key:"stay",label:"WHERE TO STAY",day:"OVERNIGHT",want:["lodging"],near:20}]
 }
 function candidates(slot,pools,anchor,exclude){
   const {places,events}=pools;let out=[];
+  if(slot.trail){
+    out=trailPool(pools).filter(x=>!exclude.has(x.id));
+    if(anchor)for(const r of[slot.near*0.6,slot.near,slot.near*1.8]){const t=out.filter(x=>hav(anchor.lat,anchor.lng,x.lat,x.lng)<=r);if(t.length>=3)return t}
+    return out;
+  }
   const want=new Set(slot.want);
   if(want.has("event")) out=out.concat(events.filter(e=>e.timeOfDay.includes(slot.tod||"afternoon")&&costOK(e,"event")&&eventFitsSlot(e,slot,pools)));
   out=out.concat(places.filter(p=>want.has(p.type)&&costOK(p,p.type)&&(!slot.tod||p.timeOfDay.includes(slot.tod)||p.type==="food"||p.type==="drink")));
@@ -818,6 +952,8 @@ function eventFitsSlot(e,slot,pools){
    three. */
 function chooseFor(slot,pool,prev,prevPt,pools,di){
   if(slot.anchor)return pick(pool,true,di);
+  /* first trail stop: lean toward ones close to home */
+  if(slot.trail&&!prev)return pickRouted(pool,{lat:pools.olat,lng:pools.olng},null,pools,true,di);
   if(slot.id==="afternoon"){
     const ev=pool.filter(x=>x.type==="event");
     if(ev.length&&Math.random()<0.65)return pickRouted(ev,prev,prevPt,pools,true,di);
@@ -846,6 +982,7 @@ function buildPlan(keepLocked){
     const chosen=chooseFor(slot,pool,prev,prevPt,pools,di);
     if(chosen){state.slots[slot.key]=chosen.id;used.add(chosen.id);if(chosen.lat){prevPt=prev;prev=chosen}}
   }
+  if(state.mode==="trail")orderTrail(pools);
   renderPlan(pools)
 }
 
@@ -908,6 +1045,8 @@ function whyFor(x,slot){
     if(!x.outdoor&&day.comfort<=0.5)out.push(`indoors — ${day.prob}% rain ${day.name}`);
     else if(x.outdoor&&day.comfort>=0.8)out.push(`${day.ic} worth being outside ${day.name}`);
   }
+  if(day&&day.comfort<=0.5&&out.length<2&&(x.tags||[]).includes("Rainy Day Activities"))out.push("a CTvisit rainy-day pick");
+  if(out.length<2&&slot&&slot.trail)out.push("on the "+trailOf().label);
   if(out.length<2&&x.cost==="free")out.push("free");
   if(out.length<2&&state.who==="family"&&x.audience&&x.audience.family)out.push("good with kids");
   if(out.length<2&&state.who==="adults"&&x.audience&&x.audience.adults21)out.push("21+");
@@ -930,12 +1069,14 @@ function renderPlan(pools){
    }}
   /* number the stops in visiting order so cards and map pins match */
   let n=0;for(const slot of slots){slot.n=state.slots[slot.key]&&slot.id!=="stay"?++n:null}
-  if(Object.keys(state.slots).length)html+=`<div class="routemap" id="routemap" role="img" aria-label="Map of the planned route"></div><div class="routelegend" id="routelegend"></div>`;
+  if(Object.keys(state.slots).length)html+=`<div class="routemap" id="routemap" role="img" aria-label="Map of the planned route"></div><div class="routelegend" id="routelegend"></div>${takeItHTML(pools,slots)}`;
   let prev=null;
   for(const slot of slots){
     if(slot.day!==day){day=slot.day;prev=null;
       const t=dayTotals[day]?Math.round(dayTotals[day]):0;
-      html+=`<h2 class="dayhdr">${day}${t?`<span class="mi">~${t} mi route</span>`:""}</h2>`}
+      html+=`<h2 class="dayhdr">${slot.trail?trailOf().ic+" ":""}${day}${t?`<span class="mi">~${t} mi route</span>`:""}</h2>`;
+      if(slot.trail){const T=trailOf();
+        html+=`<p class="trailnote">${pools.trailWide?`Only ${pools.trailNear||"no"} ${T.label} stop${pools.trailNear===1?"":"s"} within your drive time, so here are the nearest.`:`${pools.trailNear} ${T.label} stops within your drive time. Here's a route through ${TRAIL_STOPS} of them.`}${T.url?` <a href="${esc(ctvLink(T.url))}" rel="noopener" target="_blank">The full trail on CTvisit ↗</a>`:""}</p>`}}
     const x=byId[state.slots[slot.key]];
     if(x){
       let legTxt=null;
@@ -952,7 +1093,59 @@ function renderPlan(pools){
   document.querySelectorAll("#plan .lock").forEach(b=>b.onclick=()=>{
     const k=b.dataset.key;state.locked.has(k)?state.locked.delete(k):state.locked.add(k);renderPlan(basePools())});
   document.querySelectorAll("#plan .swapin").forEach(b=>b.onclick=()=>swapInEvent(b.dataset.id));
+  const ics=$("#icsBtn");if(ics)ics.onclick=()=>downloadICS(pools,slots);
   if(filled)drawRouteMap(pools,slots);
+}
+
+/* ---- take it with you ------------------------------------------------------
+   The plan has to survive leaving the page: one tap opens each day as a
+   multi-stop Google Maps route, another drops every stop into the calendar. */
+function dayStops(slots){
+  const by={};
+  for(const slot of slots){const x=byId[state.slots[slot.key]];if(!x||!x.lat||slot.id==="stay")continue;
+    const d=slot.trail?1:+(/^d(\d)/.exec(slot.key)||[0,1])[1];(by[d]=by[d]||[]).push(x)}
+  return by;
+}
+function gmapsRoute(pools,stops){
+  const ll=x=>`${x.lat},${x.lng}`,last=stops[stops.length-1];
+  const wp=stops.slice(0,-1).map(ll).join("|");
+  return`https://www.google.com/maps/dir/?api=1&origin=${pools.olat},${pools.olng}&destination=${ll(last)}${wp?`&waypoints=${encodeURIComponent(wp)}`:""}&travelmode=driving`;
+}
+function takeItHTML(pools,slots){
+  const by=dayStops(slots),days=Object.keys(by);if(!days.length)return"";
+  const many=days.length>1,nm={1:"SATURDAY",2:"SUNDAY"};
+  return`<div class="takeit">${days.map(d=>`<a class="tk" href="${esc(gmapsRoute(pools,by[d]))}" rel="noopener" target="_blank">↗ ${many?nm[d]+" IN":"OPEN IN"} GOOGLE MAPS</a>`).join("")}<button type="button" class="tk" id="icsBtn">＋ ADD TO CALENDAR</button></div>`;
+}
+function downloadICS(pools,slots){
+  const pad=n=>String(n).padStart(2,"0");
+  const fmt=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  const ei=s=>String(s||"").replace(/[\\,;]/g,m=>"\\"+m).replace(/\r?\n/g,"\\n");
+  const fold=l=>{let o="";while(l.length>73){o+=l.slice(0,73)+"\r\n ";l=l.slice(73)}return o+l};
+  const CLOCK={morning:[9,30,120],lunch:[12,15,75],afternoon:[14,0,150],evening:[18,0,120]};
+  const now=new Date(),stamp=now.toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//BuzzCT//Connecticut Trip Planner//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:BuzzCT plan"];
+  let ti=0;
+  for(const slot of slots){
+    const x=byId[state.slots[slot.key]];if(!x)continue;
+    const di=dayIndexOf(slot)||0,day=new Date(+pools.win.start+di*864e5);
+    let start=new Date(day),mins;
+    if(slot.trail){start.setHours(11,0,0,0);start=new Date(+start+ti*105*6e4);mins=75;ti++}
+    else if(slot.id==="stay"){start.setHours(16,0,0,0);mins=30}
+    else{const c=CLOCK[slot.id]||[10,0,90];start.setHours(c[0],c[1],0,0);mins=c[2]}
+    if(x.type==="event"&&x.dates.start){const es=new Date(x.dates.start);
+      if(es.toDateString()===day.toDateString()){start=es;mins=120}}
+    const end=new Date(+start+mins*6e4);
+    const link=isCtv(x)?ctvLink(x.url):linkOf(x.website)||x.url||"";
+    const title=(slot.id==="stay"?"Check in: ":"")+x.name;
+    L.push("BEGIN:VEVENT",`UID:${x.id}-${slot.key}-${+day}@buzzct.com`,`DTSTAMP:${stamp}`,`DTSTART:${fmt(start)}`,`DTEND:${fmt(end)}`,
+      fold(`SUMMARY:${ei(title)}`),fold(`LOCATION:${ei(`${x.name}, ${x.town?x.town+", ":""}CT`)}`),`GEO:${x.lat};${x.lng}`,
+      fold(`DESCRIPTION:${ei(`${slot.label.replace(/^./,c=>c)}${x.description?" · "+x.description.slice(0,240):""}\n${link}\nPlanned with BuzzCT · buzzct.com`)}`),
+      link?fold(`URL:${link}`):"","END:VEVENT");
+  }
+  L.push("END:VCALENDAR");
+  const blob=new Blob([L.filter(Boolean).join("\r\n")],{type:"text/calendar"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="buzzct-plan.ics";document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 }
 
 /* ---- also happening ------------------------------------------------------
@@ -974,7 +1167,7 @@ function happeningHTML(pools){
     const tix=linkOf(e.bookingUrl);
     return`<div class="ev"><div class="dt" aria-hidden="true"><div class="m">${d.toLocaleDateString("en-US",{month:"short"}).toUpperCase()}</div><div class="d">${d.getDate()}</div><div class="w">${d.toLocaleDateString("en-US",{weekday:"short"}).toUpperCase()}</div></div>
       <div class="eb"><h4>${esc(e.name)}</h4><p class="em">${esc(e.town||"")}${e.venue?" · "+esc(e.venue):""} · ~${Math.round(mi)} mi · ${esc(eventWhen(e))}</p>
-      <div class="el">${isCtv(e)?`<a href="${esc(ctvLink(e.url))}" rel="noopener" target="_blank" data-ctv="${esc(e.id)}">On CTvisit ↗</a>`:""}${tix?`<a href="${esc(tix)}" rel="noopener" target="_blank">Tickets ↗</a>`:""}<button type="button" class="swapin" data-id="${esc(e.id)}">Add to my plan</button></div></div></div>`};
+      <div class="el">${isCtv(e)?`<a href="${esc(ctvLink(e.url))}" rel="noopener" target="_blank" data-ctv="${esc(e.id)}">On CTvisit ↗</a>`:""}${tix?`<a href="${esc(tix)}" rel="noopener" target="_blank">Tickets ↗</a>`:""}${state.mode==="trail"?"":`<button type="button" class="swapin" data-id="${esc(e.id)}">Add to my plan</button>`}</div></div></div>`};
   return`<section class="happening" aria-labelledby="hapH"><div class="hhdr"><h2 id="hapH">ALSO HAPPENING NEAR ${esc(town.toUpperCase())}</h2>
     <a class="ctvlink" href="${esc(ctvLink("https://ctvisit.com/events"))}" rel="noopener" target="_blank">All CT events on CTvisit ↗</a></div>
     <p class="sub">${pools.events.length} event${pools.events.length===1?"":"s"} on the state calendar within your drive time and dates. A few worth the trip:</p>
@@ -1038,7 +1231,7 @@ async function drawRouteMap(pools,slots){
   const lg=$("#routelegend");
   if(lg)lg.innerHTML=days.size>1
     ?`<span><i style="background:${COL[1]}"></i>Saturday</span><span><i style="background:${COL[2]}"></i>Sunday</span>${stay?"<span>★ Where to stay</span>":""}<span>⌂ ${esc($("#town").value||"Start")}</span>`
-    :`<span>⌂ ${esc($("#town").value||"Start")}</span><span>Numbers match the stops below</span>`;
+    :`<span>⌂ ${esc($("#town").value||"Start")}</span><span>Numbers match the stops below</span>${isVisitor($("#town").value)?`<span>Forecast shown for ${esc(wxPoint().name)}, CT</span>`:""}`;
 }
 function shuffleSlot(key){
   const pools=basePools(),slots=slotsFor(state.mode),slot=slots.find(s=>s.key===key);
@@ -1158,7 +1351,7 @@ function reveal(){
 
 /* ====================== share / restore ====================== */
 function encodeState(){
-  const f={t:$("#town").value,d:$("#drive").value,w:$("#when").value,who:state.who,c:state.cost,m:state.mode,s:state.slots,l:[...state.locked]};
+  const f={t:$("#town").value,d:$("#drive").value,w:$("#when").value,who:state.who,c:state.cost,m:state.mode,tr:state.trail,s:state.slots,l:[...state.locked]};
   return"#"+btoa(unescape(encodeURIComponent(JSON.stringify(f))))
 }
 function restoreState(){
@@ -1167,6 +1360,7 @@ function restoreState(){
     const f=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1)))));
     setTown(f.t);$("#drive").value=f.d;$("#when").value=f.w;
     setChips("#who",f.who);state.who=f.who;setChips("#cost",f.c);state.cost=f.c;
+    if(f.tr)state.trail=f.tr;
     setMode(f.m);state.slots=f.s||{};state.locked=new Set(f.l||[]);
     if(f.m!=="surprise"){renderPlan(basePools())}
     /* someone opened a shared plan — show them the plan, not the form */
@@ -1185,6 +1379,7 @@ function setMode(m){
   state.mode=m;
   document.querySelectorAll(".mode").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
   $("#planner").hidden=m==="surprise";$("#surprise").hidden=m!=="surprise";
+  $("#trailPick").hidden=m!=="trail";if(m==="trail")paintTrailChips();
   if(typeof paintWeather==="function")paintWeather();
 }
 
@@ -1197,6 +1392,7 @@ function summaryText(){
   const sel=id=>{const e=$(id);return e.options[e.selectedIndex].textContent.trim()};
   const out=[$("#town").value||"Connecticut",sel("#drive"),sel("#when"),WHO_LABEL[state.who]||"Everyone"];
   if(state.cost==="free")out.push("Free only");
+  if(state.mode==="trail")out.push(trailOf().label);
   return out;
 }
 function paintSummary(){
@@ -1214,12 +1410,16 @@ function setFiltersCollapsed(on){
 const TOWN_NAMES=Object.keys(TOWNS).sort();
 const TOWN_REGION={}; /* friendly secondary label, sourced from place data */
 PLACES.forEach(p=>{if(p.town&&p.region&&!TOWN_REGION[p.town])TOWN_REGION[p.town]=p.region});
+Object.keys(VISITOR_ORIGINS).forEach(t=>TOWN_REGION[t]="Visiting from out of state");
 function setTown(name){
   if(!name||!TOWNS[name])return false;
   $("#town").value=name;
   const inp=$("#townSearch");inp.value=name;
   $("#townAC").classList.add("has-val");
   closeTownList();
+  /* a visitor needs the reach to get into Connecticut at all */
+  if(isVisitor(name)&&+$("#drive").value<120)$("#drive").value="120";
+  if(typeof paintTrailChips==="function")paintTrailChips();
   /* forecast is origin-specific — Salisbury and Mystic are 90 miles apart */
   if(typeof ensureWeather==="function")ensureWeather();
   if($("#filterSummary")&&!$("#filterSummary").hidden)paintSummary();
@@ -1231,7 +1431,7 @@ function renderTownList(q){
   const list=$("#townList");
   const norm=q.trim().toLowerCase();
   let matches;
-  if(!norm){matches=TOWN_NAMES.slice(0,40)}
+  if(!norm){matches=Object.keys(VISITOR_ORIGINS).concat(TOWN_NAMES.filter(t=>!isVisitor(t))).slice(0,45)}
   else{
     const starts=[],contains=[];
     for(const t of TOWN_NAMES){const lt=t.toLowerCase();if(lt.startsWith(norm))starts.push(t);else if(lt.includes(norm))contains.push(t)}
@@ -1280,6 +1480,28 @@ function initTownPicker(){
       {enableHighAccuracy:false,timeout:8000,maximumAge:6e5});
   };
 }
+
+/* ====================== deep links + embed ======================
+   Any plan can be linked to from a newsletter, social post or partner page:
+   ?town=New Haven&mode=trail&trail=pizza&drive=30&go=1  (go=1 builds on load)
+   ?embed=1 strips the page to the planner for an <iframe> on another site. */
+const QP=new URLSearchParams(location.search);
+if(QP.get("embed")==="1")document.documentElement.classList.add("embed");
+function applyParams(q){
+  if(![...q.keys()].length)return{go:false};
+  const t=(q.get("town")||"").trim().toLowerCase();
+  if(t){const m=TOWN_NAMES.find(n=>n.toLowerCase()===t)||TOWN_NAMES.find(n=>n.toLowerCase().startsWith(t));if(m)setTown(m)}
+  const d=q.get("drive");if(d&&[...$("#drive").options].some(o=>o.value===d))$("#drive").value=d;
+  const w=q.get("when");if(["today","weekend","week","month"].includes(w))$("#when").value=w;
+  const who=q.get("who");if(["any","family","adults"].includes(who)){state.who=who;setChips("#who",who)}
+  if(q.get("cost")==="free"){state.cost="free";setChips("#cost","free")}else if(q.has("cost")){state.cost="any";setChips("#cost","any")}
+  const tr=q.get("trail");if(tr&&TRAILS.some(x=>x.id===tr))state.trail=tr;
+  const m=q.get("mode");
+  if(["day","weekend","trail","surprise"].includes(m))setMode(m);else if(tr)setMode("trail");
+  updateWhenNote();paintTrailChips();
+  return{go:q.get("go")==="1"||q.get("go")==="true"};
+}
+function goNow(){(state.mode==="surprise"?$("#draw"):$("#build")).click()}
 
 /* ====================== wiring ====================== */
 (function init(){
@@ -1337,8 +1559,19 @@ function initTownPicker(){
     $("#aboutPlan").onclick=e=>{e.preventDefault();setFiltersCollapsed(false);setMode(state.mode==="surprise"?"day":state.mode);
       window.scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("#townSearch").focus({preventScroll:true}),500)};
   }
-  restoreState();
+  $("#copyEmbed").onclick=async()=>{const b=$("#copyEmbed");try{await navigator.clipboard.writeText($("#embedCode").textContent);b.textContent="COPIED!"}catch(e){b.textContent="SELECT AND COPY ABOVE"}setTimeout(()=>b.textContent="COPY EMBED CODE",1600)};
+  document.querySelectorAll("#quick a").forEach(a=>a.onclick=e=>{
+    e.preventDefault();const u=new URL(a.href,location.href);
+    history.replaceState(null,"",u.search);
+    state.who="any";setChips("#who","any");state.cost="any";setChips("#cost","any");$("#when").value="weekend";
+    const r=applyParams(u.searchParams);if(r.go)goNow();
+    setTimeout(()=>{const p=$("#plan");if(p&&p.scrollIntoView)$("#filterSummary").scrollIntoView({behavior:"smooth",block:"start"})},700);
+  });
+  paintTrailChips();
+  const qp=applyParams(QP);
+  const restored=restoreState();
   ensureWeather();
+  if(!restored&&qp.go)goNow();
 })();
 </script>
 </body>
